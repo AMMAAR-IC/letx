@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "letx"
+version = "0.1.0"
+description = "The developer utility toolkit — debug smarter, fix faster."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "GPL-3.0-only" }
+keywords = ["developer", "debug", "cli", "tools", "utilities"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Topic :: Software Development :: Debuggers",
+]
+
+dependencies = [
+    "rich>=13.0",
+]
+
+[project.scripts]
+letx      = "letx.cli:letx_main"
+letxDebug = "letx.cli:letx_debug"
+letxFix   = "letx.cli:letx_fix"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["letx*"]
